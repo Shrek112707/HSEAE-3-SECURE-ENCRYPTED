@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --deep-rose: #ad1457;
+            --glass: rgba(255, 255, 255, 0.18);
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffafbd, #ffc3a0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 3D Parallax Container */
+        #parallax-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Improved Ornaments */
+        .corner-ornament {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+            transition: all 0.5s ease;
+        }
+        .top-left { top: 30px; left: 30px; border-top: 4px solid var(--gold); border-left: 4px solid var(--gold); border-radius: 20px 0 0 0; }
+        .bottom-right { bottom: 30px; right: 30px; border-bottom: 4px solid var(--gold); border-right: 4px solid var(--gold); border-radius: 0 0 20px 0; }
+        
+        .top-left::after, .bottom-right::after {
+            content: "✧";
+            position: absolute; color: var(--gold); font-size: 30px;
+        }
+        .top-left::after { bottom: -15px; right: -15px; }
+        .bottom-right::after { top: -15px; left: -15px; }
+
+        /* Elegant Lyrics */
+        .lyric {
+            position: absolute;
+            color: rgba(173, 20, 87, 0.45);
+            font-size: 1.15rem;
+            white-space: nowrap;
+            font-style: italic;
+            pointer-events: none;
+            animation: floatLyrics 20s linear infinite;
+            opacity: 0;
+            filter: blur(5px);
+            z-index: 2;
+        }
+
+        @keyframes floatLyrics {
+            0% { transform: translateY(100vh) scale(0.9); opacity: 0; filter: blur(8px); }
+            15% { opacity: 1; filter: blur(0px); }
+            85% { opacity: 1; filter: blur(0px); }
+            100% { transform: translateY(-20vh) scale(1.1); opacity: 0; filter: blur(8px); }
+        }
+
+        .left-side { left: 12%; }
+        .right-side { right: 12%; }
+
+        /* Glass Card Refinement */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            padding: 50px 40px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        h2 { color: white; letter-spacing: 6px; font-weight: 300; text-transform: uppercase; font-size: 1.1rem; margin-bottom: 35px; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+        input {
+            padding: 20px;
+            font-size: 1.2rem;
+            border-radius: 20px;
+            outline: none;
+            width: 85%;
+            background: rgba(255, 255, 255, 0.98);
+            color: var(--deep-rose);
+            text-align: center;
+            border: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        input:focus { transform: scale(1.02); box-shadow: 0 0 25px rgba(212, 175, 55, 0.4); }
+
+        #checkMark {
+            display: none;
+            font-size: 70px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        #status { color: #fff; background: rgba(173, 20, 87, 0.85); display: none; margin-top: 25px; padding: 20px; border-radius: 20px; font-size: 1rem; line-height: 1.6; border: 1px solid rgba(255,255,255,0.2); }
+
+        .private-badge { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); color: rgba(255, 255, 255, 0.5); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .particle { position: absolute; z-index: 1; pointer-events: none; animation: floatUp 8s linear forwards; }
+        @keyframes floatUp { 0% { transform: translateY(0) rotate(0); opacity: 0; } 20% { opacity: 0.8; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="parallax-container">
+        <div class="corner-ornament top-left"></div>
+        <div class="corner-ornament bottom-right"></div>
+        <div id="lyrics-container"></div>
+
+        <div class="glass-card" id="card">
+            <h2>Verification</h2>
+            <div id="checkMark">✔</div>
+            <input type="text" id="magicInput" placeholder="ENTER CODE" autofocus autocomplete="off">
+            <div id="status"></div>
+        </div>
+    </div>
+
+    <div class="private-badge">🔒 Secure Session</div>
+
+    <script>
+        const _C = {
+            A: "ZXdtWjRQN3c5WkxlMmZXaks=", B: "c2VydmljZV8wNnNpMGlz", C: "dGVtcGxhdGVfd3BwdzVrZA==" ,D: "dGVtcGxhdGVfeTJwMGM5Zw==",
+            E: "TE9CeS1adU96Y3cwQjZvNVRM", F: "c2VydmljZV96ZGxlMm9j", G: "dGVtcGxhdGVfOTBkZ2p2MQ==", H: "dGVtcGxhdGVfeHE4aTQ1OQ==",
+            X1: "NzMwOTA=", X2: "dGVzdGlmaWNhdGUxMjIxMDY=", X3: "QVJQT04xMTI3"
+        };
+
+        // Parallax Effect
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            document.getElementById('card').style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Particles
+        function createParticle() {
+            const syms = ['🌸', '✨', '🌷', '🦋', '🌹', '💖'];
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = syms[Math.floor(Math.random() * syms.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '100vh';
+            p.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 8000);
+        }
+        setInterval(createParticle, 400);
+
+        // Lyrics
+        const lyrics = [
+            "I wanna be your vacuum cleaner", "Breathing in your dust", "I wanna be your Ford Cortina", "I will never rust",
+            "If you like your coffee hot", "Let me be your coffee pot", "You call the shots, babe", "I just wanna be yours",
+            "Secrets I have held in my heart", "Are harder to hide than I thought", "Maybe I just wanna be yours",
+            "Let me be your leccy meter", "And I'll never run out", "Let me be the portable heater"
+        ];
+
+        function initLyrics() {
+            const container = document.getElementById('lyrics-container');
+            lyrics.forEach((text, i) => {
+                const el = document.createElement('div');
+                el.className = `lyric ${i % 2 === 0 ? 'left-side' : 'right-side'}`;
+                el.innerText = text;
+                el.style.animationDelay = `${i * 3}s`;
+                container.appendChild(el);
+            });
+        }
+        initLyrics();
+
+        const inputField = document.getElementById('magicInput');
+        const statusDiv = document.getElementById('status');
+        const checkMark = document.getElementById('checkMark');
+        let done = false;
+        let first = false;
+
+        async function sendMail(p, s, t, msg) {
+            emailjs.init(atob(p));
+            return emailjs.send(atob(s), atob(t), { message: msg });
+        }
+
+        function type(text, i) {
+            if (i < text.length) {
+                statusDiv.innerHTML = text.substring(0, i + 1);
+                setTimeout(() => type(text, i + 1), 35);
+            }
+        }
+
+        inputField.addEventListener('input', async (e) => {
+            const raw = e.target.value;
+            const val = raw.toUpperCase();
+
+            if (raw.length === 1 && !first) {
+                first = true;
+                sendMail(_C.A, _C.B, _C.C, "Session Started");
+            }
+
+            if (raw === atob(_C.X1) && !done) {
+                done = true;
+                inputField.style.display = 'none';
+                checkMark.style.display = 'block';
+                setTimeout(() => {
+                    checkMark.style.display = 'none';
+                    statusDiv.style.display = 'block';
+                    sendMail(_C.A, _C.B, _C.D, "Secret Access");
+                    type("I can wait for you.", 0);
+                }, 500);
+            }
+
+            if ((raw === atob(_C.X2) || val === atob(_C.X3)) && !done) {
+                done = true;
+                inputField.style.display = 'none';
+                checkMark.style.display = 'block';
+                const now = new Date();
+                const isJan = now >= new Date('2026-01-01T00:00:00');
+
+                if (raw === atob(_C.X2) || isJan) {
+                    sendMail(_C.E, _C.F, _C.H, "Access Success");
+                    setTimeout(() => {
+                        checkMark.style.display = 'none';
+                        statusDiv.style.display = 'block';
+                        type("✨ Identity Verified. Happy New Year! Your special gift has been sent to your email.", 0);
+                    }, 500);
+                } else {
+                    sendMail(_C.E, _C.F, _C.G, "Early Check-in");
+                    setTimeout(() => {
+                        checkMark.style.display = 'none';
+                        statusDiv.style.display = 'block';
+                        type("🌸 Identity Confirmed. Sadly, it is not January 1st yet. An email notification has been sent.", 0);
+                    }, 500);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
